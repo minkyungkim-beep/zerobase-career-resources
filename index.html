@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제로베이스 컨설턴트 프로필북</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" rel="stylesheet">
+<style>
+  :root {
+    --ink:        #0E1430;
+    --navy:       #1C2885;
+    --navy-l:     #3A4499;
+    --navy-soft:  #E6E8F5;
+    --paper:      #FFFFFF;
+    --paper-2:    #F2F3F8;
+    --pastel:     #EAF1FB;
+    --line:       rgba(28,40,133,0.14);
+    --pass:       #0E8A4F;
+    --fail:       #B53232;
+    --alert:      #D0342C;
+    --muted:      rgba(14,20,48,0.52);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, sans-serif;
+    background: var(--paper-2);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    border-bottom: none;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 100px; height: 56px;
+  }
+  .nav-brand {
+    font-size: 14px; font-weight: 800; color: #fff;
+    letter-spacing: 0.12em;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-badge {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.05em;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 80px 100px 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; right: 0; top: 0;
+    width: 6px; height: 100%;
+    background: var(--navy);
+  }
+  .hero-tag {
+    font-size: 13px; font-weight: 700; color: #8B9FE8;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-size: 64px; font-weight: 800; color: #fff;
+    letter-spacing: -0.02em; line-height: 1.06;
+    margin-bottom: 8px;
+  }
+  .hero-title em { color: #7B93F0; font-style: normal; }
+  .hero-sub {
+    font-size: 18px; color: rgba(255,255,255,0.82); margin-bottom: 48px;
+    font-weight: 400; line-height: 1.6; max-width: 560px;
+  }
+  .hero-stats {
+    display: flex; gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 36px;
+    max-width: 480px;
+  }
+  .stat {
+    flex: 1;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    padding-right: 32px; padding-left: 0;
+  }
+  .stat:last-child { border-right: none; padding-left: 32px; padding-right: 0; }
+  .stat:first-child { padding-left: 0; }
+  .stat-num {
+    font-size: 44px; font-weight: 800; color: #fff;
+    letter-spacing: -0.03em; line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 500; letter-spacing: 0.04em; }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 72px 100px; }
+  .section-tag {
+    font-size: 12px; font-weight: 700; color: var(--navy);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 36px; font-weight: 800; color: var(--ink);
+    letter-spacing: -0.02em; margin-bottom: 8px;
+  }
+  .section-lede {
+    font-size: 17px; color: var(--muted); margin-bottom: 36px;
+    max-width: 620px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .filter-btn {
+    padding: 8px 20px;
+    font-size: 13px; font-weight: 600; font-family: inherit;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    cursor: pointer; letter-spacing: 0.02em;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .filter-btn.active {
+    background: var(--navy); color: #fff;
+    border-color: var(--navy);
+  }
+
+  /* ── CONSULTANT GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .card {
+    background: var(--paper);
+    padding: 32px 28px 28px;
+    transition: background 0.15s;
+    cursor: default;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .card:hover { background: var(--pastel); }
+
+  .card-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .card-num {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .badge {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.1em;
+    padding: 3px 10px;
+    text-transform: uppercase;
+  }
+  .badge-expert { background: var(--navy); color: #fff; }
+  .badge-challenge { background: var(--navy-soft); color: var(--navy); }
+
+  .card-name {
+    font-size: 26px; font-weight: 800; color: var(--ink);
+    letter-spacing: -0.01em; margin-bottom: 4px; line-height: 1.15;
+  }
+  .card-career {
+    font-size: 13px; color: var(--muted); margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .card-divider {
+    height: 1px; background: var(--line); margin-bottom: 16px;
+  }
+  .card-section-label {
+    font-size: 11px; font-weight: 700; color: var(--navy);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .card-history {
+    font-size: 14px; color: var(--muted); line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .card-fields {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: auto;
+  }
+  .tag {
+    font-size: 11px; font-weight: 600; color: var(--navy);
+    background: var(--navy-soft); padding: 3px 10px;
+    letter-spacing: 0.02em;
+  }
+  .tag.alert { background: #FEE2E2; color: var(--fail); }
+
+  /* ── DETAIL MODAL OVERLAY ── */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(14,20,48,0.72);
+    overflow-y: auto;
+    padding: 40px 24px;
+  }
+  .overlay.open { display: flex; justify-content: center; align-items: flex-start; }
+  .modal {
+    background: var(--paper);
+    max-width: 720px; width: 100%;
+    position: relative;
+  }
+  .modal-header {
+    background: var(--ink);
+    padding: 32px 40px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 22px; cursor: pointer; line-height: 1;
+    font-family: inherit;
+    transition: color 0.15s;
+  }
+  .modal-close:hover { color: #fff; }
+  .modal-body { padding: 36px 40px; }
+  .modal-section { margin-bottom: 28px; }
+  .modal-section:last-child { margin-bottom: 0; }
+  .modal-label {
+    font-size: 11px; font-weight: 700; color: var(--navy);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-content { font-size: 16px; color: var(--ink); line-height: 1.65; }
+  .modal-content li {
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    list-style: none;
+  }
+  .modal-content li::before {
+    content: "–";
+    position: absolute; left: 0;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* ── QUICK REF ── */
+  .qref { padding: 72px 100px; background: var(--paper); }
+  table {
+    width: 100%; border-collapse: collapse;
+    margin-top: 8px;
+  }
+  th {
+    background: var(--navy-soft);
+    font-size: 13px; font-weight: 700; color: var(--navy);
+    padding: 14px 20px; text-align: left;
+    border: 1px solid var(--line);
+    letter-spacing: 0.03em;
+  }
+  td {
+    padding: 14px 20px;
+    font-size: 14px; color: var(--ink);
+    border: 1px solid var(--line);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  tr:nth-child(even) td { background: var(--paper-2); }
+
+  /* ── TIER SECTION ── */
+  .tier-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+    margin-top: 28px;
+  }
+  .tier-card {
+    padding: 32px 36px; background: var(--paper);
+  }
+  .tier-badge-large {
+    display: inline-block;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+    padding: 5px 14px; margin-bottom: 16px;
+  }
+  .tier-card-title {
+    font-size: 22px; font-weight: 800; color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .tier-desc { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .tier-names { font-size: 14px; color: var(--navy); font-weight: 600; line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 36px 100px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 3px solid var(--navy);
+  }
+  .footer-left { font-size: 13px; color: var(--muted); }
+  .footer-brand { font-size: 14px; font-weight: 800; color: #fff; letter-spacing: 0.1em; }
+  .footer-note { font-size: 12px; color: rgba(255,255,255,0.18); margin-top: 12px; max-width: 560px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate { animation: fadeUp 0.5s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero, .section, .qref { padding: 48px 24px; }
+    .hero-title { font-size: 40px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    footer { padding: 28px 24px; flex-direction: column; gap: 12px; align-items: flex-start; }
+    .tier-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand" style="letter-spacing:0.1em; color:#8B9FE8; font-weight:700;">ZEROBASE · CONSULTANT PROFILE BOOK</span>
+  <div class="nav-links">
+    <a href="#consultants">컨설턴트</a>
+    <a href="#quickref">추천 가이드</a>
+    <a href="#tier">등급 안내</a>
+  </div>
+  <span class="nav-badge">CONSULTANT PROFILE BOOK</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="hero-title">전문 컨설턴트 <em>프로필북</em></h1>
+  <p class="hero-sub">제로베이스의 전문 커리어 컨설턴트 22인을 한 권으로 만나보세요.<br>각 분야 최고의 현직자·전문가와 함께 수강생의 커리어를 설계합니다.</p>
+</section>
+
+<!-- CONSULTANT GRID -->
+<section class="section" id="consultants">
+  <div class="section-tag">01 · CONSULTANTS</div>
+  <h2 class="section-title">컨설턴트 프로필</h2>
+  <p class="section-lede">이름을 클릭하면 상세 프로필을 확인할 수 있습니다.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">전체 (22)</button>
+    <button class="filter-btn" onclick="filterCards('EXPERT', this)">EXPERT (4)</button>
+    <button class="filter-btn" onclick="filterCards('IT', this)">IT / 개발</button>
+    <button class="filter-btn" onclick="filterCards('HR', this)">HR / 채용</button>
+    <button class="filter-btn" onclick="filterCards('전략', this)">전략 / 기획</button>
+    <button class="filter-btn" onclick="filterCards('경영', this)">경영지원</button>
+    <button class="filter-btn" onclick="filterCards('글로벌', this)">외국계 / 글로벌</button>
+  </div>
+
+  <div class="grid" id="cardGrid"></div>
+</section>
+
+<!-- QUICK REFERENCE -->
+<section class="qref" id="quickref">
+  <div class="section-tag">02 · QUICK REFERENCE</div>
+  <h2 class="section-title">직무·산업군별 추천 컨설턴트</h2>
+  <p class="section-lede">본인의 지원 직무·산업에 맞는 전문 컨설턴트를 확인하세요.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:28%">분야</th>
+        <th>추천 컨설턴트</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>IT / 개발 / 프론트엔드</td><td>애디 Addie · 이여진</td></tr>
+      <tr><td>데이터 / AI / PM</td><td>제임스 · SEAN · 민혁멘토</td></tr>
+      <tr><td>UI / UX / 디자인</td><td>Anton · 애디 Addie</td></tr>
+      <tr><td>HR / 인사 / 채용</td><td>Kuy · Jerome Eom · 벤자민 · 누브 · 페퍼 · 혁준</td></tr>
+      <tr><td>전략 / 기획 / BizOps</td><td>SEAN · 김시연 · simba · 페퍼</td></tr>
+      <tr><td>마케팅 / 브랜딩</td><td>simba · 앤드류 · 벤자민</td></tr>
+      <tr><td>경영지원 / 재무 / 회계</td><td>페퍼 · 드리븐 · 브라이언</td></tr>
+      <tr><td>공기업 / 공공기관 / 금융권</td><td>브라이언 · 최지혜</td></tr>
+      <tr><td>제조 / 반도체 / 건설</td><td>앤드류 · 누브 · Jerome Eom · 민혁멘토</td></tr>
+      <tr><td>영업 / 서비스 / 사무직</td><td>취업수기공모전1등 · 보나 · 드리븐</td></tr>
+      <tr><td>외국계 / 글로벌 / 해외 취업</td><td>SEAN · 김시연 · 애디 Addie · 벤자민</td></tr>
+      <tr><td>대기업 공채 (전 직무)</td><td>박신영 · 최지혜 · 민혁멘토 · SEAN · 마이크</td></tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:32px; padding:20px 24px; background:var(--pastel); border:1px solid var(--line);">
+    <div style="font-size:13px; font-weight:700; color:var(--navy); margin-bottom:8px; letter-spacing:0.04em;">TIP</div>
+    <p style="font-size:14px; color:var(--ink); line-height:1.7;">
+      컨설턴트를 선정하실 때는 본인의 지원 분야 1순위를 우선 고려하시고,
+      2순위까지 겹치는 컨설턴트가 있다면 더욱 높은 전문성을 기대하실 수 있습니다.
+    </p>
+  </div>
+</section>
+
+<!-- TIER & SENIORITY -->
+<section class="section" id="tier" style="background:var(--paper-2);">
+  <div class="section-tag">03 · TIER & SENIORITY</div>
+  <h2 class="section-title">등급 및 경력 연차</h2>
+  <p class="section-lede">컨설턴트 등급과 경력 구간별 분포를 확인하세요.</p>
+
+  
+
+  <div style="margin-top:1px; border:1px solid var(--line); border-top:none;">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%">경력 구간</th>
+          <th>소속 컨설턴트</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:700; color:var(--navy);">15년 이상 시니어</td><td>앤드류 (33년) · 브라이언 (23년) · 박신영 (15년) · 이여진 (15년) · 최지혜 (15년) · 민혁멘토 (재직 13년)</td></tr>
+        <tr><td style="font-weight:700; color:var(--navy);">10년대</td><td>simba (12년) · Anton (10년) · Jerome Eom (10년) · SEAN (10년) · 취업수기공모전1등 (10년)</td></tr>
+        <tr><td style="font-weight:700; color:var(--navy);">6~9년차</td><td>드리븐 (9년) · 벤자민 (9년) · 김시연 (8년) · 페퍼 (8년) · Kuy (7년) · 마이크 (7년) · 애디 Addie (7년) · 제임스 (6년) · 누브 (6년)</td></tr>
+        <tr><td style="font-weight:700; color:var(--navy);">3~4년차</td><td>혁준 (4년) · 보나 (3년)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">ZEROBASE</div>
+    <div class="footer-left" style="margin-top:4px;">컨설턴트 프로필북 · Professional Career Consultant Pool</div>
+    <div class="footer-note">본 문서는 제로베이스 컨설턴트 이력 시트 원본 데이터를 기반으로 정리된 공식 안내 자료입니다. 수강생 및 내부 담당자 대상 자료로, 외부 무단 배포를 금합니다.</div>
+  </div>
+  <div style="font-size:12px; color:rgba(255,255,255,0.18); text-align:right; flex-shrink:0;">© ZEROBASE CAREER</div>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div id="m-num" style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.1em;margin-bottom:10px;"></div>
+        <div id="m-name" style="font-size:32px;font-weight:800;color:#fff;letter-spacing:-0.01em;margin-bottom:4px;"></div>
+        <div id="m-career" style="font-size:14px;color:var(--muted);"></div>
+      </div>
+      <button class="modal-close" onclick="document.getElementById('overlay').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-label">01 · 상세 이력</div>
+        <div class="modal-content" id="m-history"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">02 · 구체 컨설팅 경력</div>
+        <div class="modal-content" id="m-consult"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">03 · 컨설팅 분야</div>
+        <div class="modal-content" id="m-fields"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-label">05 · 멘토링 방식</div>
+        <div class="modal-content" id="m-method"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONSULTANTS = [
+  {
+    num:"NO. 01", name:"Kuy", tier:"EXPERT", career:"경력 7년",
+    history:"현) 컨설팅펌 HR 컨설턴트 (HCG Senior HR Consultant)\n전) 카카오 계열사 인사팀",
+    keyHistory:"HCG(인사컨설팅펌), 컬러버스(카카오게임즈계열사), 알스퀘어, 이지케어텍",
+    consult:["서울 중구 — HR 취업담당자 약 25명 대상 'AI 활용과 HR의 이해' 강의","경기도 광명시 — 취업준비생 10명 대상 단계적 채용 프로세스 강의","팀스파르타 — 100명 이상 이력서·면접·포트폴리오 전문 컨설팅","서울장학재단 × 원티드 멘토링 진행","개별 컨설팅 13명 중 9명 취업 성공 (합격률 약 69%)"],
+    fields:["테크","논테크","의료","HR 전반"],
+    method:"Best Practice 기준을 먼저 제시한 후 멘티의 스토리를 입혀 Fine-Tuning 지원. AI 프롬프트·Spread Sheet 등 표준 템플릿을 사전 제공하여 반복적 고민 최소화. 4단계 프레임워크: ① 자기 이해·진로 설계 → ② 이력서 작성 (글로벌 빅테크 방법론) → ③ 면접의 이해 → ④ 커리어의 이해",
+    tags:["IT","HR","테크","글로벌"]
+  },
+  {
+    num:"NO. 02", name:"Anton", tier:"EXPERT", career:"경력 10년",
+    history:"현) S그룹 Senior Product Designer\n전) LG전자 UX Designer\n전) 카카오 UX Designer",
+    keyHistory:"삼성그룹, LG전자, 카카오 (국내 대기업 3사 UX/Product Design)",
+    consult:["국내 3대 IT·전자 대기업을 모두 경험한 10년차 시니어 프로덕트 디자이너","대기업 인하우스 디자이너 관점의 포트폴리오·커리어 실무 경험 보유"],
+    fields:["UI / UX","Product Design"],
+    method:"국내 대기업 3사를 경험한 실무자 관점에서 포트폴리오·커리어 설계에 대한 정제된 피드백 제공. 대기업 인하우스 디자이너 레벨의 작업 퀄리티 기준 제시.",
+    tags:["IT","디자인","UX"]
+  },
+  {
+    num:"NO. 03", name:"민혁멘토", tier:"EXPERT", career:"재직 13년 / 컨설팅 6년+",
+    history:"현) 대기업 N사 재직\n대기업 출신 13년차 현직자, 컨설팅 경력 총 6년 이상",
+    keyHistory:"대기업 N사 재직 중 / 1:1 컨설팅 진행",
+    consult:["1:1 맞춤 컨설팅 — 취업 / 커리어 / 면접 컨설팅","자기소개서 컨설팅 — 기존 작성본 첨삭 · 구조 재설계","면접 컨설팅 — 실전 면접 대비 · 모의 면접 · 다면 평가 방식 진행"],
+    fields:["모든 산업","문과 직무","기술·이공계","공공·의료"],
+    method:"대기업 13년 재직 경험과 6년 이상의 컨설팅 노하우를 바탕으로 전 산업·전 직무에 걸쳐 1:1 맞춤형 컨설팅 제공.",
+    tags:["전략","경영","IT","제조"]
+  },
+  {
+    num:"NO. 04", name:"SEAN", tier:"EXPERT", career:"경력 10년",
+    history:"현) 가치노트 Founder\n전) 앱스플라이어 코리아 DX팀\n전) 아마존웹서비시스 (AWS) 코리아\n전) 구글 싱가포르 글로벌 전략어카운트팀\n전) 구글 코리아 글로벌 대행사관리팀\n전) 전략컨설팅펌 (올리버와이만·BCG)",
+    keyHistory:"전략컨설팅펌(올리버와이만·BCG), 구글(코리아·싱가포르), 아마존(AWS), 앱스플라이어",
+    consult:["실전 취업 강의 — 업계·직무 트렌드 / 이력서 / 자소서 / 면접 특강","커리어 강연 — 커리어 여정에서 자신만의 유일가치 찾기","2025년 주요 강의 — 알파코·플레이데이터·CISCO·모두의연구소 등","2024년 주요 출강 — 고려대 경영대·영남대·단국대 / 아마존·현대차·구글·하나은행 등 6개 기업"],
+    fields:["모든 산업","모든 직무","외국계","공공기관","스타트업"],
+    method:"멘티가 취업 과정에서 가장 어려워하는 것은 자신의 경험을 효과적으로 정리하고 면접에서 설득력 있게 전달하는 것. STAR 기법으로 경험을 스토리로 풀어내는 연습을 반복하며, 모의 면접에서 예상 질문과 꼬리질문까지 대응하는 훈련으로 실전 감각과 깊이를 길러드립니다.",
+    tags:["전략","IT","글로벌","외국계"]
+  },
+  {
+    num:"NO. 05", name:"보나", tier:"CHALLENGE", career:"경력 3년",
+    history:"현) 서강대학교 취업지원관 (취업 컨설턴트)\n전) 이랜드리테일 사원 (영업관리)\n전) 수퍼트리 (IT기업) 인사채용담당 사원",
+    keyHistory:"서강대학교, 이랜드리테일, 수퍼트리",
+    consult:["최상위권 대학 취업 컨설턴트로 활동 중","모든 업계·모든 직무(중고신입 포함) 대상 취업전략·자소서 첨삭·모의면접 진행"],
+    fields:["전 직무","전 산업","인사","영업관리"],
+    method:"지원동기 작성 및 자소서 첫 단계 가이드를 통해 '나와 회사의 연결점'을 마련하고, 경험을 STAR 기법으로 체계적으로 정리해드립니다.",
+    tags:["HR","경영","취업전략"]
+  },
+  {
+    num:"NO. 06", name:"혁준", tier:"CHALLENGE", career:"경력 4년",
+    history:"현) M사 (메가스터디교육) 채용팀 — 6개월 재직 중\n전) 자동차 스타트업 — 1년\n전) 벤츠 딜러사 — 3년 (채용)\n전) S사 (삼성엔지니어링) 본부내 인사파트 — 7개월",
+    keyHistory:"메가스터디교육, 삼성엔지니어링, 벤츠 딜러사",
+    consult:["대기업·중견기업 공채 경험 보유","채용 A to Z 풀사이클 경험 기반 취업·이직 컨설팅","4주 커리큘럼 기반 체계적 컨설팅 제공"],
+    fields:["커리어","취업","이직","교육업","반도체업","자동차업 HR"],
+    method:"공채 경험과 채용 풀사이클 경험을 바탕으로, 잠재적 구직자·이직자를 취업 성공의 길로 이끄는 설계형 멘토링 제공. 경력기술서 작성, 채용 사이클 간접 경험, 면접 스킬 등 실전 중심 구성.",
+    tags:["HR","채용","자동차"]
+  },
+  {
+    num:"NO. 07", name:"앤드류", tier:"CHALLENGE", career:"경력 33년",
+    history:"현) GS건설 부장\n반도체·LCD 등 첨단 제조 산업, 건설·엔지니어링 기반 직무 경험\n대기업 마케팅·대관·사업관리·경영지원·인사 직무 경험\nESG·지속가능경영 관련 경험 보유",
+    keyHistory:"반도체·LCD·건설·엔지니어링 기반, 대기업 마케팅·대관·사업관리·경영지원·인사",
+    consult:["풍부한 실전 경험 기반 그룹 교육, 신입직원 교육, 취업 컨설팅 수행","업무 필요 역량 분석","직무 전환(순환근무) 및 업무 매칭 스킬","보고 스킬 · 승진 대비 등 실무 이후의 커리어 설계"],
+    fields:["기획","PM","마케팅","비즈니스전략","제조","반도체","건설"],
+    method:"33년 대기업 부장 경험을 바탕으로 업무 수행 이후의 단계, 즉 승진·보고·직무 전환까지 포괄하는 장기 커리어 관점의 컨설팅 제공.",
+    tags:["제조","전략","마케팅","경영"]
+  },
+  {
+    num:"NO. 08", name:"김시연", tier:"CHALLENGE", career:"경력 약 8년 (2018~)",
+    history:"현) Ad-Shield (뉴욕/서울) Head of Business Operations\n전) VESSL AI (서울/샌프란시스코) Head of People & Operations\n전) Meissa / Meissa Planet 경영기획 팀장\n전) PLAYAUTO 전략기획 매니저\n전) Korean Air HR / Talent Acquisition",
+    keyHistory:"Ad-Shield (뉴욕/서울), VESSL AI (서울/샌프란시스코), Meissa, PLAYAUTO, Korean Air",
+    consult:["한국·미국 글로벌 테크 스타트업에서 HR, Talent Acquisition, People Operations 총괄","실제 채용 결정자 입장에서 다양한 직무·커리어 단계 후보자를 평가·채용","HRBP → Head of Business Operations까지 역할을 확장해온 실전형 커리어 전환 사례"],
+    fields:["비즈니스전략","운영","커리어","이직","딥테크","AI","외국계"],
+    method:"Seed → Series A → 성장 단계 조직의 운영 체계를 구축한 경험을 기반으로, 단기 취업을 넘어 '어떤 경험이 다음 역할로 연결되는지'에 대한 장기 커리어 메시지·포지셔닝을 함께 설계.",
+    tags:["글로벌","IT","전략","HR","외국계"]
+  },
+  {
+    num:"NO. 09", name:"제임스", tier:"CHALLENGE", career:"경력 6년",
+    history:"현) 케이뱅크 (인터넷은행) PM, Data Analyst\n전) 에잇퍼센트 (핀테크 스타트업 / 시리즈 C) Data Analyst\n전) SBI저축은행 금융영업 및 비즈니스 분석",
+    keyHistory:"케이뱅크, 에잇퍼센트(핀테크 Series C), SBI저축은행",
+    consult:["디깅커리어, 스파르타코딩클럽, 그랩·프로그래머스, 데이터브릿지·하나은행, 제로베이스, 패스트캠퍼스 등 100회 이상 컨설팅·멘토링","세일즈포스 태블로AI 트랙 / 사람인 특강 다수","데이터 분석 과정 튜터·멘토·학습 코치 활동 2년+"],
+    fields:["데이터","분석","AI","기획","PM","금융"],
+    method:"100회 이상의 커리어 컨설팅·멘토링 경험을 바탕으로 다양한 직군의 커리어 설계 및 매칭 지원. 금융영업 → 데이터 분석 → PM까지 여러 번의 이직·직무 전환 경험 기반 실전 노하우 제공.",
+    tags:["IT","데이터","금융","PM"]
+  },
+  {
+    num:"NO. 10", name:"simba", tier:"CHALLENGE", career:"경력 12년",
+    history:"현) 카카오 전략팀 — 12년 재직",
+    keyHistory:"카카오 전략팀 / 서비스기획",
+    consult:["카카오 브랜드 매니저 — 합병 시 전사 브랜딩 미션 카피라이팅","카카오톡 공지사항 작성을 통한 서비스 브랜딩","카카오톡 톡채널·톡서랍 등 서비스 네이밍 및 브랜딩","프로덕트 Growth Marketing"],
+    fields:["논테크 전반","전략","브랜딩","서비스기획"],
+    method:"카카오 재직 경험 기반으로 프로덕트 관점의 전략적 커리어 설계 지원. 국내 최대 IT 플랫폼 기업의 전략·브랜딩·서비스기획 실무 경험.",
+    tags:["전략","마케팅","IT","서비스기획"]
+  },
+  {
+    num:"NO. 11", name:"Jerome Eom", tier:"CHALLENGE", career:"경력 10년",
+    history:"현) 국내 제조 대기업 S사 (삼성전자) DX 피플팀\n전) 글로벌 컨설팅 D사 (딜로이트) 인사컨설팅 팀장\n전) 대기업 L사 (LG이노텍) 인사팀\n전) 대기업 H사 (한화솔루션) 인사팀",
+    keyHistory:"삼성전자 DX 피플팀, 딜로이트 컨설팅, 한화솔루션, LG이노텍",
+    consult:["대기업 채용 담당 경험 보유","현직 HR 컨설턴트로 활동 중","제로베이스 취업 멘토 및 강연, 사람인 / 숨고 취업 컨설턴트 경험","직무 로드맵 설계 / 경력 전환 조언 / 이직 컨설팅 — 자기소개서·포트폴리오·면접 통합 지원"],
+    fields:["경영지원 전 직군","제조업","서비스업","바이오","배터리","IT스타트업"],
+    method:"대기업 채용 담당 경험과 글로벌 컨설팅 팀장 경험을 바탕으로 자소서·포트폴리오·면접을 통합한 이직 컨설팅 제공.",
+    tags:["HR","제조","경영","채용"]
+  },
+  {
+    num:"NO. 12", name:"마이크", tier:"CHALLENGE", career:"경력 7년",
+    history:"현) S사 (IT 대기업)\n현) 서강대·서울시립대·서울장학재단·광명시 청년동 취업 컨설턴트\n전) B사 (F&B 중견기업)\n📚 저서 2권 — 《취준생LAB》, 《2번째 신입 도전을 위한 취업안내서》",
+    keyHistory:"IT 대기업 S사, F&B 중견기업 B사 / 성균관대 석사, 한양대 학사",
+    consult:["서강대·시립대·서울장학재단·광명시 청년동 취업 컨설턴트","저서 2권 출간","모든 업계·모든 직무 대상 취업전략·자소서 첨삭·모의면접 진행"],
+    fields:["모든 업계","모든 직무","취업전략","자소서","면접"],
+    method:"취준생의 강점을 기반으로 자기소개 및 직무 선택을 도와주는 강점 중심의 스토리텔링 컨설팅 제공.",
+    tags:["취업전략","IT","경영"]
+  },
+  {
+    num:"NO. 13", name:"박신영", tier:"CHALLENGE", career:"경력 15년 (3천건+)",
+    history:"현) 데이원컴퍼니 / 제로베이스 커리어컨설턴트 (전문위원)\n현) 한국컨설팅산업협회 바른채용진흥원 센터장\n전) 국내 최대 서치펌 커리어케어 이사\n전) 케이블방송사 PD",
+    keyHistory:"데이원컴퍼니/제로베이스, 바른채용진흥원, 커리어케어",
+    consult:["제로베이스 취정사·부트캠프·네카라쿠배 전담 컨설턴트","바른채용진흥원 — 공기업·공공기관 50여 곳 대상 서류·역량·면접 평가","커리어케어 — CJ/SBS/KBS/중앙그룹 및 소비재기업 인재 추천 및 커리어컨설팅","합격 기업: 삼성·SK·LG·현대·CJ·KT·롯데 / 네이버·카카오·NHN / 신한·하나은행 / 에이블리·야놀자 / 로레알·보령제약 등"],
+    fields:["IT","금융","소비재","미디어","MD","영업","제조","모빌리티","공공"],
+    method:"7단계 프로세스: ① 백그라운드·히스토리·니즈 분석 → ② 강점·약점 분석 → ③ 직무 우선순위 결정 → ④ 산업·기업 방향성 설정 → ⑤ 채용공고 분석 기반 이력서·자소서·포폴 첨삭 → ⑥ 면접 코칭 → ⑦ 꾸준한 팔로우업.",
+    tags:["대기업","IT","금융","공공","전직무"]
+  },
+  {
+    num:"NO. 14", name:"이여진", tier:"CHALLENGE", career:"경력 15년차",
+    history:"전) 원티드랩 커리어 디렉터\n전) 코드스테이츠 커리어 코치\n전) 잡플래닛 커리어 컨설턴트\n전) 동운아나텍 채용 담당자\n전) 커리어케어 리크루팅 컨설턴트",
+    keyHistory:"원티드랩, 코드스테이츠, 잡플래닛, 커리어케어",
+    consult:["원티드랩 KDT 과정 전담 커리어 디렉터","코드스테이츠 Head of Career Coaching","데이원컴퍼니 · 크래프톤정글 · SeSAC · 팀스파르타 · 이스트소프트 등 IT 부트캠프 1:1 컨설팅 및 특강 다수"],
+    fields:["IT 분야 전 직무","반도체","제약 / 바이오"],
+    method:"이전 경험 분석 → 희망 산업·직무 분석 → 갭(Gap) 극복 솔루션 도출의 단계적 프로세스. 개인 성향·직무 경험 기반 강점 도출, 합격 확률을 높이는 이력서·자기소개서·포트폴리오 작성방법 제공.",
+    tags:["IT","반도체","바이오","취업전략"]
+  },
+  {
+    num:"NO. 15", name:"애디 Addie", tier:"CHALLENGE", career:"경력 7년차",
+    history:"현) 코드잇 KDT 프론트엔드 리드 강사 및 프리랜서 개발자\n현) IT 현직자 사이드프로젝트 크루 토피넛 운영자\n전) Cargoflip (Canada) UX Engineer\n전) 퀄슨 (리얼클래스) 프론트엔드 개발자\n전) 비브로스 (똑닥) 프론트엔드 개발자\n🎓 영국 배스대학교 HCI 석사 우수 졸업",
+    keyHistory:"Cargoflip (Canada) UX Engineer, 비브로스(똑닥), 퀄슨(리얼클래스), 코드잇",
+    consult:["부트캠프 재직 당시 커리어 코칭 경험 (이력서·포트폴리오 피드백, 모의 면접)","수강생 만족도 1위 경험 보유","IT 업계 이직·취업을 위한 포트폴리오 및 경력 세팅"],
+    fields:["IT 이직·취업","해외 취업","커리어 피봇","HCI / UX / AI"],
+    method:"북미 Tech 업계 경험을 기반으로 프론트엔드 개발자·UX 엔지니어 지망생의 글로벌 커리어 설계 지원. 멘티의 경험·성과 기반으로 재조정.",
+    tags:["IT","글로벌","UX","프론트엔드","외국계"]
+  },
+  {
+    num:"NO. 16", name:"페퍼", tier:"CHALLENGE", career:"경력 8년",
+    history:"현) SK이노베이션 재무회계\n전) SK이노베이션 전략기획\n전) GS파워 경영기획 / 사업관리\n전) LG디스플레이 HR",
+    keyHistory:"SK이노베이션, GS파워, LG디스플레이",
+    consult:["대기업 3사(SK·GS·LG) 경영지원 직군 풀스택 경험","재무회계·전략기획·경영기획·사업관리·HR 전 영역 실무 경험","취업 기본기 강화 — 산업·직무 분석 및 채용 프로세스 이해도"],
+    fields:["모든 산업","문과 직무","경영지원 전문","재무회계","전략기획","HR"],
+    method:"대기업 3사 경영지원 직군의 실무 경험을 바탕으로, 경영지원 취업을 희망하는 문과 전공자에게 특화된 컨설팅 제공.",
+    tags:["경영","HR","전략","재무"]
+  },
+  {
+    num:"NO. 17", name:"벤자민", tier:"CHALLENGE", career:"경력 9년 (외국계 가능)",
+    history:"현) 한국캘러웨이골프 책임 (채용·교육·조직문화)\n전) 더존비즈온 대리 (e-HR 컨설팅)\n전) 알스퀘어 주임 (채용 / HR Ops)\n전) 서치펌 채용컨설팅 주임 (헤드헌터)\n🏅 한국코치협회 인증코치 (KAC)",
+    keyHistory:"한국캘러웨이골프(글로벌), 더존비즈온, 알스퀘어(프롭테크), 서치펌 헤드헌터",
+    consult:["대학교 취업교육 3주 과정 프로그램 운영 (마인드셋·자소서·이력서·모의면접·채용지원)","고립위기·쉬었음 청년 공익코칭 20시간+","커리어코칭 30명+ / 200시간+ (개발·마케팅·경영지원·회계·인사·비서·전략기획·스포츠·CPA·SCM·물류·외국인 등)"],
+    fields:["SW 테크","논테크","마케팅","경영지원","경영·전략기획","외국계","호텔","리조트"],
+    method:"한국코치협회 인증코치(KAC)로서의 전문성과 헤드헌터·HR 실무 경험을 결합하여, 강점 탐색부터 후보자 브랜딩까지 종합적인 커리어 코칭 제공.",
+    tags:["HR","글로벌","마케팅","경영","외국계"]
+  },
+  {
+    num:"NO. 18", name:"브라이언", tier:"CHALLENGE", career:"경력 23년",
+    history:"현) fn이노에듀 커리어연구소 연구소장\n전) PSI컨설팅 센터장 / 이사\n전) 신세계I&C 웹서비스팀 과장\n전) 롯데그룹 롯데인재개발원 대리\n전) 현대투자신탁운용 운용본부 RA",
+    keyHistory:"fn이노에듀, PSI컨설팅, 신세계I&C, 롯데그룹 인재개발원",
+    consult:["주요 대학 취업컨설턴트 (자소서·면접·경력개발)","공기업·공공기관·금융권 채용평가 전문위원 (서류·면접)","HR 컨설팅 — 역량모델링·교육체계 수립·교육과정 개발","기업·공기관 리더십·워크스킬 강의","그룹사 e-HRD 프로젝트 PM"],
+    fields:["공기업","공공기관","금융권","일반행정","HR","마케팅","영업"],
+    method:"7단계 프로세스: ① 멘티 정보 분석 → ② 직무·산업군·기업 타겟팅 → ③ JD·채용공고 분석 → ④ GAP 분석 → ⑤ 경험 구조화 (STAR+E) → ⑥ Make-up 전략수립 (단기/장기) → ⑦ 평가자 이해.",
+    tags:["공기업","금융","경영","HR"]
+  },
+  {
+    num:"NO. 19", name:"최지혜", tier:"CHALLENGE", career:"경력 15년",
+    history:"현) 최지혜커리어파트너스 대표\n현) 경희대학교 겸임교수\n현) 서울대학교 경력개발센터 취업컨설턴트\n전) 한국고용정보원 워크넷 전문위원\n전) 인크루트 취업컨설턴트\n🏅 네이버 엑스퍼트·독취사 공식 멘토 / 숨고 상위 1% (만족도 4.9) / 📚 저서 2권",
+    keyHistory:"최지혜커리어파트너스 대표, 경희대학교 겸임교수, 서울대학교 경력개발센터",
+    consult:["연 4,000명 이상 교육","서울대 · 경북대 · 충남대 출강","금오공대 5년 연속 컨설턴트","대규모 채용행사 컨설팅"],
+    fields:["취업전략","AI 채용","경험 셀링","면접","진로브랜딩","포트폴리오"],
+    method:"본질 전략 · 자기분석(Meism) 방법론 · 1:1 모의면접 피드백을 통해 합격 최적화 지원. 합격 최적화, 커리어 브랜딩, MZ 맞춤 취업전략.",
+    tags:["취업전략","공기업","대기업","전직무"]
+  },
+  {
+    num:"NO. 20", name:"드리븐", tier:"CHALLENGE", career:"경력 9년차",
+    history:"현) 드리븐 컴퍼니 대표\n전) 취업컨설턴트 및 공공기관 면접위원\n전) 세종대학교 취업컨설턴트\n전) 덕성여자대학교 취업컨설턴트\n전) H철강회사 (휴스틸) 경영지원\n전) NH농협 총무",
+    keyHistory:"세종대학교, 덕성여자대학교, 휴스틸, NH농협",
+    consult:["전 업계·전 직무 컨설팅 (신입·경력)","취업 목표 재설정 · 자소서 컨설팅 · 모의면접 진행","강점 발굴 및 경험 재정리"],
+    fields:["전 직무","세무","회계","사무","구매 특화"],
+    method:"기업·직무 분석 → 지원동기 구체화 → 차별화 전략 도출 → 경험-직무역량 재해석 → STAR 기법 안내 → AI 활용 전략의 6단계 프로세스.",
+    tags:["경영","회계","사무","전직무"]
+  },
+  {
+    num:"NO. 21", name:"취업수기공모전1등", tier:"CHALLENGE", career:"경력 10년",
+    history:"현) 커리어 크루즈 선장 (1인 기업 대표)\n전) 맥시머스 전직사업부 팀장\n전) 스카우트 전직지원사업부 팀장\n전) 하나투어 호남사업부 선임\n전) 디아지오코리아 광주지사 사원\n전) 야놀자 마케팅팀 인턴",
+    keyHistory:"맥시머스, 스카우트, 하나투어, 디아지오코리아, 보해양조, 야놀자",
+    consult:["현) 크몽 자소서 첨삭 전문가 6년 (만족도 4.9)","현) 잇다 멘토링 7년","전) 전직지원 PM·팀장 5년","전) 외국계·중견기업 영업관리 5년"],
+    fields:["비이공계 기반 전 직무","사무","영업","서비스직 특화"],
+    method:"자소서 첨삭을 넘어 자가 작성 역량 코칭. 작성 이유 설명 · 인사담당자·면접관 시각 훈련 · 진로설계서 기반 실행 전략 수립. ⚠ IT·제조 직무는 비추천.",
+    tags:["영업","서비스","사무","마케팅"],
+    warning: true
+  },
+  {
+    num:"NO. 22", name:"누브", tier:"CHALLENGE", career:"경력 6년차",
+    history:"현) 한화오션 채용담당자 (국내 10대 대기업 본사 HR)\n전) 커리어케어 책임컨설턴트 (국내 최대 헤드헌팅사)",
+    keyHistory:"한화오션 (국내 10대 대기업 본사), 커리어케어 (국내 최대 헤드헌팅)",
+    consult:["전 업계 컨설팅 (제조업 전문)","전 직무 자소서·경력기술서 첨삭","면접 컨설팅","현업·인사 관점의 톤앤매너 설계"],
+    fields:["전 업계","제조업 강점","Staff 직군","생산직군"],
+    method:"3단계 프로세스: ① 방향성 설정 → ② 자소서·경력기술서 구성 전략 → ③ 회사·인사가 원하는 '필살기' 정의.",
+    tags:["제조","HR","채용","대기업"]
+  }
+];
+
+// ── RENDER CARDS ────────────────────────────────────────────────────────────
+function renderCards(filter = 'all') {
+  const grid = document.getElementById('cardGrid');
+  grid.innerHTML = '';
+  const filtered = CONSULTANTS.filter(c => {
+    if (filter === 'all') return true;
+    if (filter === 'EXPERT') return c.tier === 'EXPERT';
+    if (filter === 'CHALLENGE') return c.tier === 'CHALLENGE';
+    if (filter === 'IT') return c.tags.some(t => ['IT','프론트엔드','데이터','UX','디자인'].includes(t));
+    if (filter === 'HR') return c.tags.some(t => ['HR','채용'].includes(t));
+    if (filter === '전략') return c.tags.some(t => ['전략','서비스기획','PM'].includes(t));
+    if (filter === '경영') return c.tags.some(t => ['경영','재무','회계','사무'].includes(t));
+    if (filter === '글로벌') return c.tags.some(t => ['글로벌','외국계'].includes(t));
+    return true;
+  });
+
+  filtered.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'card animate';
+    div.style.animationDelay = `${i * 0.04}s`;
+    div.onclick = () => openModal(c);
+    div.innerHTML = `
+      <div class="card-header">
+        <span class="card-num">CONSULTANT · ${c.num}</span>
+        ${c.tier === 'EXPERT' ? '<span class="badge badge-expert">EXPERT</span>' : ''}
+      </div>
+      <div class="card-name">${c.name}</div>
+      <div class="card-career">${c.career}</div>
+      <div class="card-divider"></div>
+      <div class="card-section-label">대표 이력</div>
+      <div class="card-history">${c.keyHistory}</div>
+      <div class="card-fields">
+        ${c.fields.slice(0,4).map(f => `<span class="tag">${f}</span>`).join('')}
+        ${c.warning ? '<span class="tag alert">⚠ IT·제조 제외</span>' : ''}
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function filterCards(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards(filter);
+}
+
+// ── MODAL ────────────────────────────────────────────────────────────────────
+function openModal(c) {
+  document.getElementById('m-num').textContent = `CONSULTANT · ${c.num}`;
+  document.getElementById('m-name').textContent = c.name;
+  document.getElementById('m-career').textContent = `${c.tier}  ·  ${c.career}`;
+  const mb = document.getElementById('m-badge');
+  if (c.tier === 'EXPERT') { mb.className = 'badge badge-expert'; mb.textContent = 'EXPERT'; mb.style.display='inline-block'; }
+  else { mb.style.display='none'; }
+
+  document.getElementById('m-history').innerHTML = c.history.split('\n')
+    .map(l => `<div style="padding:3px 0;font-size:15px;">${l}</div>`).join('');
+
+  document.getElementById('m-consult').innerHTML = `<ul>${c.consult.map(l => `<li>${l}</li>`).join('')}</ul>`;
+  document.getElementById('m-fields').innerHTML = c.fields.map(f =>
+    `<span class="tag" style="display:inline-block;margin:3px 4px 3px 0;">${f}</span>`).join('');
+  document.getElementById('m-method').innerHTML = `<div style="font-size:15px;line-height:1.7;color:var(--ink);">${c.method}</div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+
+// Add badge element to modal header
+document.querySelector('.modal-header > div').insertAdjacentHTML('afterbegin',
+  '<span id="m-badge" class="badge" style="margin-bottom:12px;display:inline-block;"></span><br>');
+
+renderCards('all');
+
+// Scroll animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1'; });
+}, { threshold: 0.05 });
+document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
